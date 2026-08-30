@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e5">
+<title>Maulid Nabi Muhammad ﷺ — Majelis Ta'lim Al Khoir Wal Barokah</title>
+<link rel="preload" as="image" href="assets/cover-poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/logo-majelis.webp" fetchpriority="high">
+<style>
+:root{
+ --ivory:#f4f0e5; --paper:rgba(255,253,247,.76);
+ --sage:#6f8b78; --sage-dark:#4e6858; --gold:#b99755;
+ --ink:#171a18; --muted:#526057;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+button,a{font:inherit}
+
+.cover{
+ position:relative;width:100%;height:100svh;min-height:620px;overflow:hidden;
+ display:flex;align-items:flex-end;justify-content:center;background:#111;
+ isolation:isolate;
+}
+.cover-video{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ background:#111 url("assets/cover-poster.webp") center/cover no-repeat;
+ opacity:1;z-index:0;
+}
+.cover-vignette{
+ position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.02) 55%,rgba(0,0,0,.24));
+}
+.cover-logo{
+ position:absolute;z-index:5;top:max(24px,env(safe-area-inset-top));
+ left:50%;transform:translateX(-50%);
+ width:min(430px,88vw);max-height:39svh;object-fit:contain;
+ filter:drop-shadow(0 8px 18px rgba(0,0,0,.62));
+}
+.open-wrap{
+ position:absolute;z-index:6;left:0;right:0;
+ bottom:max(34px,env(safe-area-inset-bottom));text-align:center;
+}
+.open-btn{
+ min-width:215px;padding:15px 25px;border-radius:999px;border:1px solid rgba(255,255,255,.92);
+ background:rgba(67,94,78,.96);color:#fff;cursor:pointer;
+ font-size:13px;font-weight:800;letter-spacing:.12em;
+ box-shadow:0 14px 36px rgba(0,0,0,.44),inset 0 1px rgba(255,255,255,.24);
+}
+.open-btn:active{transform:scale(.98)}
+
+.reveal{position:absolute;inset:0;z-index:8;pointer-events:none;visibility:hidden}
+.cover.opened .reveal{visibility:visible}
+.reveal:before,.reveal:after{
+ content:"";position:absolute;top:0;bottom:0;width:50%;
+ background:rgba(246,242,232,.98);
+ box-shadow:0 0 34px rgba(0,0,0,.12);
+ transition:transform .82s cubic-bezier(.76,0,.18,1);
+}
+.reveal:before{left:0}.reveal:after{right:0}
+.cover.opened .reveal:before{transform:translateX(-102%)}
+.cover.opened .reveal:after{transform:translateX(102%)}
+.cover.opened .cover-logo{opacity:0;transform:translateX(-50%) scale(1.06);transition:.35s ease}
+.cover.opened .open-wrap{opacity:0;transform:translateY(18px);transition:.28s ease}
+
+.page-bg{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;opacity:.30;display:none;
+}
+.page-bg img{width:100%;height:100%;object-fit:cover}
+.page-bg:after{content:"";position:absolute;inset:0;background:rgba(244,240,229,.30)}
+
+main{position:relative}
+.section{
+ min-height:100svh;padding:58px 16px;display:flex;align-items:center;justify-content:center;
+ position:relative;
+}
+.panel{
+ width:min(100%,570px);padding:30px 21px;border-radius:28px;
+ background:var(--paper);border:1px solid rgba(185,151,85,.24);
+ box-shadow:0 18px 65px rgba(45,61,51,.13);
+ backdrop-filter:blur(7px);
+}
+.panel.soft{background:rgba(255,253,247,.64)}
+.kicker{text-align:center;color:var(--sage-dark);font-size:10px;font-weight:800;letter-spacing:.20em;text-transform:uppercase;margin-bottom:12px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;text-align:center;color:var(--ink);font-weight:700}
+h1{font-size:clamp(42px,12vw,72px);line-height:.90;margin:10px 0}
+h2{font-size:clamp(38px,10vw,58px);line-height:.95;margin:8px 0}
+.rule{width:66px;height:2px;background:var(--gold);margin:20px auto}
+.date{text-align:center;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.12em;margin-top:15px}
+p,li{font-size:15px;line-height:1.78;color:var(--ink)}
+.lead{font-family:Georgia,"Times New Roman",serif;text-align:center;font-size:19px;line-height:1.65}
+strong{font-weight:800}
+.art{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 18px}
+.names{list-style:none;padding:0;margin:8px 0 0;text-align:center}
+.names li{padding:8px 0;border-bottom:1px solid rgba(111,139,120,.20)}
+.names li:last-child{border-bottom:0}
+.names strong{display:block}
+.names em{font-size:12px;color:var(--muted)}
+.info-list{display:grid;gap:11px;margin-top:18px}
+.info{
+ padding:15px 16px;border-radius:18px;background:rgba(255,255,255,.54);
+ border:1px solid rgba(111,139,120,.20);
+}
+.label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--sage-dark);font-weight:800}
+.value{margin-top:5px;font-size:15px;line-height:1.6}
+.map{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ width:max-content;max-width:100%;margin:18px auto 0;padding:13px 19px;
+ border-radius:999px;background:var(--sage-dark);color:#fff;text-decoration:none;font-weight:800;
+ box-shadow:0 10px 25px rgba(79,109,92,.22);
+}
+.map-icon{font-size:18px}
+.donation{
+ border-left:3px solid var(--gold);padding:14px 15px;margin:12px 0;
+ border-radius:0 16px 16px 0;background:rgba(255,255,255,.54);
+}
+.donation b{color:var(--sage-dark)}
+.center{text-align:center}
+.closing{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.45}
+.share{
+ display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+ margin:20px auto 0;padding:14px 18px;border:0;border-radius:999px;
+ background:#2f8f5b;color:#fff;font-weight:800;cursor:pointer;
+ box-shadow:0 10px 24px rgba(47,143,91,.20);
+}
+.share svg{width:20px;height:20px;fill:currentColor}
+.wm{display:block;width:min(135px,32vw);margin:30px auto 0;opacity:1;filter:none}
+.footer-space{height:28px}
+
+@media(min-width:700px){
+ .section{padding:76px 30px}.panel{padding:40px 38px}
+}
+@media(max-width:380px){
+ .cover-logo{width:82vw}.open-btn{min-width:195px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal:before,.reveal:after{transition:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="page-bg" id="pageBg" aria-hidden="true">
+ <img src="assets/masjid-nabawi.webp" alt="">
+</div>
+
+<section class="cover" id="cover">
+ <video class="cover-video" id="coverVideo" muted playsinline autoplay preload="auto" poster="assets/cover-poster.webp">
+  <source src="assets/cover-video.mp4" type="video/mp4">
+ </video>
+ <div class="cover-vignette" aria-hidden="true"></div>
+ <img class="cover-logo" src="assets/logo-majelis.webp" alt="Majelis Ta'lim Al Khoir Wal Barokah">
+ <div class="open-wrap">
+  <button class="open-btn" id="openBtn" type="button">BUKA UNDANGAN</button>
+ </div>
+ <div class="reveal" aria-hidden="true"></div>
+</section>
+
+<main id="content">
+
+<section class="section">
+ <div class="panel">
+  <div class="kicker">Dalam Rangka Memperingati</div>
+  <p class="lead"><strong>Assalamu’alaikum Warahmatullahi Wabarakatuh</strong></p>
+  <div class="rule"></div>
+  <h1>MAULID NABI<br>MUHAMMAD ﷺ</h1>
+  <div class="date">12 RABIUL AWAL 1448 H</div>
+  <p class="lead">Dengan penuh rasa cinta kepada Baginda Rasulullah ﷺ,</p>
+  <p>Majelis Ta’lim Al Khoir Wal Barokah dengan segala kerendahan hati mengundang kaum Muslimin dan Muslimat untuk bersama-sama menghadiri <strong>Maulid Akbar 1448 H</strong>, dalam rangka memperingati kelahiran junjungan kita Nabi Muhammad ﷺ.</p>
+  <p>Mari kita hadir dalam satu majelis, menyatukan hati dalam lantunan shalawat, mengenang perjuangan Rasulullah ﷺ, serta meneladani kemuliaan akhlak beliau.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="panel soft">
+  <div class="kicker">Majelis Maulid</div>
+  <h2>Bersama Para Habaib</h2>
+  <div class="rule"></div>
+  <img class="art" src="assets/para-habaib.webp" alt="Para Habaib">
+  <ul class="names">
+   <li><strong>Habib Muhammad Bagir BSA</strong></li>
+   <li><strong>Habib Umar bin Thoha Al Habsyi</strong><em>Manado</em></li>
+   <li><strong>Habib Abdurrahman bin Kamel Assegaf</strong></li>
+   <li><strong>Habib Zaky bin Abdurrahman Alaydrus</strong></li>
+  </ul>
+  <img class="art" src="assets/maulid-akbar-1448.webp" alt="Maulid Akbar 1448 H">
+ </div>
+</section>
+
+<section class="section">
+ <div class="panel">
+  <div class="kicker">Jadwal Kehadiran</div>
+  <h2>Waktu &amp; Tempat</h2>
+  <div class="info-list">
+   <div class="info"><div class="label">Hari &amp; Tanggal</div><div class="value"><strong>Ahad, 06 September 2026</strong></div></div>
+   <div class="info"><div class="label">Waktu</div><div class="value"><strong>09.00 WIT – Selesai</strong></div></div>
+   <div class="info"><div class="label">Tempat</div><div class="value"><strong>Gedung M.T Al Khoir Wal Barokah</strong><br>Jl. Falajawa No.3, Jati Perumnas, Kec. Ternate Selatan<br>Kota Ternate, Maluku Utara</div></div>
+   <div class="info"><div class="label">Undangan</div><div class="value"><strong>Terbuka untuk Umum</strong><br>Ikhwan &amp; Akhwat</div></div>
+  </div>
+  <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Majelis+Ta'lim+Al+Khoir+Wal+Barokah,+Jl.+Falajawa+No.3,+Jati+Perumnas,+Kec.+Ternate+Sel.,+Kota+Ternate,+Maluku+Utara/data=!4m2!3m1!1s0x329cb40e4d6a8321:0xfadf7fc3ab017682!18m1!1e1">
+   <span class="map-icon">📍</span> Buka Lokasi Maps
+  </a>
+ </div>
+</section>
+
+<section class="section">
+ <div class="panel soft">
+  <div class="kicker">Partisipasi</div>
+  <h2>Donasi</h2>
+  <p class="center">Untuk partisipasinya silahkan transfer langsung ke rekening Majelis ini:</p>
+  <div class="donation"><b>BNI</b><br>Norek. <strong>8249 32743</strong><br>Kode Bank <strong>009</strong><br>a.n. Majelis Ta'lim Akhoir wal barokah</div>
+  <div class="donation"><b>BSI</b><br>Norek. <strong>7200384638</strong><br>Atas Nama <strong>Muhammad Baqir</strong></div>
+  <p class="center"><strong>Jazakumullah Khoiro jaza.</strong></p>
+  <div class="rule"></div>
+  <p class="closing">Atas perhatian Bapak/Ibu/Saudara(i), kami haturkan terima kasih.</p>
+  <button class="share" id="shareWA" type="button">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.08 0C5.56 0 .25 5.31.25 11.83c0 2.08.54 4.12 1.56 5.93L.15 24l6.4-1.63a11.8 11.8 0 0 0 5.53 1.38h.01c6.52 0 11.83-5.31 11.83-11.83 0-3.16-1.23-6.13-3.42-8.42ZM12.09 21.7h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.8.97 1.01-3.7-.23-.38a9.83 9.83 0 1 1 8.4 4.69Zm5.4-7.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+   Bagikan Undangan via WhatsApp
+  </button>
+  <img class="wm" src="assets/watermark-wm.webp" alt="Watermark">
+ </div>
+</section>
+
+</main>
+
+<audio id="music" preload="metadata" loop>
+ <source src="assets/salla-alayka-rahman.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(() => {
+ const cover = document.getElementById('cover');
+ const video = document.getElementById('coverVideo');
+ const openBtn = document.getElementById('openBtn');
+ const pageBg = document.getElementById('pageBg');
+ const music = document.getElementById('music');
+ const share = document.getElementById('shareWA');
+ let opened = false;
+
+ // Never leave the cover blank: poster is the immediate fallback.
+ video.play().catch(()=>{});
+
+ function startMusic() {
+   music.currentTime = 22;
+   music.volume = .88;
+   music.play().catch(()=>{});
+ }
+
+ openBtn.addEventListener('click', () => {
+   if (opened) return;
+   opened = true;
+   startMusic();
+
+   // Reveal animation first, then continue naturally downward.
+   cover.classList.add('opened');
+   document.body.classList.remove('locked');
+
+   setTimeout(() => {
+     pageBg.style.display = 'block';
+     window.scrollTo({top: cover.offsetHeight, behavior:'smooth'});
+   }, 700);
+ });
+
+ // Some mobile browsers pause media after the first gesture; resume music.
+ document.addEventListener('visibilitychange', () => {
+   if (!document.hidden && opened && music.paused) startMusic();
+ });
+
+ share.addEventListener('click', async () => {
+   const url = location.href.split('#')[0];
+   const text = 'Assalamu’alaikum. Kami mengundang Bapak/Ibu/Saudara(i) untuk menghadiri Maulid Akbar 1448 H Majelis Ta’lim Al Khoir Wal Barokah.';
+   if (navigator.share) {
+     try { await navigator.share({title:'Undangan Maulid Nabi Muhammad ﷺ', text, url}); return; }
+     catch(e) {}
+   }
+   location.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url);
+ });
+})();
+</script>
+</body>
+</html>
